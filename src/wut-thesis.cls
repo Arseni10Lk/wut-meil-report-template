@@ -119,10 +119,39 @@
     urlcolor=black
 }
 % Advanced interword spacing
-\RequirePackage[
-    protrusion=true,
-    expansion=true
-]{microtype}
+\RequirePackage{microtype}
+
+%----------------------------
+% Fonts
+%----------------------------
+% The text font comes from the fourier package above
+\RequirePackage[scaled=0.85]{beramono} % Monospace font for code
+\newcommand{\@titlesans}{\fontencoding{T1}\fontfamily{qhv}\selectfont}
+\newcommand{\@titleslab}{\fontencoding{T1}\fontfamily{Bttr-TLF}\selectfont}
+% XeTeX, used by Oleafly and Tectonic, drops Polish letters with these fonts.
+% Load OpenType versions of the same designs instead.
+\RequirePackage{iftex}
+\ifXeTeX
+    \RequirePackage[no-math]{fontspec}
+    \setmainfont{Erewhon}[
+        Extension = .otf,
+        UprightFont = *-Regular,
+        BoldFont = *-Bold,
+        ItalicFont = *-Italic,
+        BoldItalicFont = *-BoldItalic
+    ]
+    \setmonofont{DejaVuSansMono}[
+        Extension = .ttf,
+        Scale = 0.85,
+        BoldFont = *-Bold,
+        ItalicFont = *-Oblique,
+        BoldItalicFont = *-BoldOblique
+    ]
+    \newfontfamily{\@herosfont}{texgyreheros-regular.otf}[Ligatures=TeX]
+    \newfontfamily{\@bitterfont}{Bitter-Regular.ttf}[Ligatures=TeX]
+    \renewcommand{\@titlesans}{\@herosfont}
+    \renewcommand{\@titleslab}{\@bitterfont}
+\fi
 
 %-----------------------
 % LuaTeX specific code
@@ -347,12 +376,12 @@
         {\@ifundefined{@poltitle}{}{\let\@title\@poltitle}}
         {\@ifundefined{@engtitle}{}{\let\@title\@engtitle}}
     \begin{center}
-        \fontencoding{T1}\fontfamily{qhv}\fontsize{12}{16}\selectfont
+        \@titlesans\fontsize{12}{16}\selectfont
         \includegraphics[width=\textwidth]{src/\@lang/header/\@faculty.pdf} \par
         \vspace{3em}
         \@ifundefined{@institute}{}{\@bylang{Instytut}{Institute of} \@institute \par}
         \vspace{3em}
-        {\fontfamily{Bttr-TLF}\fontsize{43}{50}\selectfont \@thesistype \par}
+        {\@titleslab\fontsize{43}{50}\selectfont \@thesistype \par}
         \vspace{2em}
         \@bylang{na kierunku}{in the field of study} \@fieldofstudy \par
         \@ifundefined{@specialization}{}{%

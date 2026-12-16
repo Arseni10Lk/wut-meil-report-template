@@ -22,6 +22,7 @@ body:
       label: Where do you compile it?
       options:
         - Overleaf
+        - Oleafly
         - TeXstudio
         - Other (please say which below)
     validations:
@@ -39,5 +40,5 @@ body:
       label: Error message or screenshot
       description: >
         Paste the error text or drag a screenshot here. In Overleaf it's under the
-        "Logs and output files" icon next to Recompile. In TeXstudio the log panel at the
-        bottom opens automatically when compiling fails.
+        "Logs and output files" icon next to Recompile. In Oleafly it's under Logs. In
+        TeXstudio the log panel at the bottom opens automatically when compiling fails.

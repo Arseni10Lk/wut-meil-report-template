@@ -23,7 +23,24 @@ Click one of these buttons. Overleaf creates a new project with the template.
 [![Open the intermediate project in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Intermediate_project-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=intermediate-project.tex)
 [![Open the course report in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Course_report-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=report.tex)
 
-### Option B: TeXstudio on your computer
+### Option B: Oleafly on your computer (recommended)
+
+[Oleafly](https://oleafly.com) is a free editor for Windows, macOS and Linux. It comes with its own
+LaTeX compiler, so you don't have to install LaTeX separately, and your files stay on your computer.
+
+1. [Download Oleafly](https://oleafly.com/#download) and install it.
+2. **[Download the latest version of the template (ZIP)](https://github.com/Arseni10Lk/wut-meil-report-template/releases/latest/download/wut-meil-report-template.zip)**.
+   You don't need a GitHub account, and you don't need to unzip the file.
+3. In Oleafly, choose **Import → Existing project (.zip)** and select the ZIP.
+4. Right-click the document you want to write (`thesis.tex`, `intermediate-project.tex` or
+   `report.tex`) in the list of files and choose **Set as main document**.
+5. Open that file and press **Ctrl+Enter** (macOS: **Cmd+Enter**). The PDF appears next to the text.
+   The first time takes longer and needs an internet connection, because Oleafly downloads the LaTeX
+   packages the template uses.
+
+### Option C: TeXstudio on your computer
+
+Choose this if you already use TeXstudio or need your own LaTeX installation.
 
 **Install once:**
 
@@ -53,9 +70,9 @@ Click one of these buttons. Overleaf creates a new project with the template.
   reopen the `.tex` file, or go to **Options → Configure TeXstudio → Build** and set
   **Default Bibliography Tool** to **Biber**.
 
-### Option C: command line
+### Option D: command line
 
-Download and unzip the ZIP as in Option B, then run:
+Download and unzip the ZIP as in Option C, then run:
 
 ```bash
 latexmk -pdf intermediate-project.tex
@@ -125,8 +142,9 @@ instead:
 1. In the preamble, remove the `%` in front of `\usepackage{minted}` and `\setminted{...}`.
 2. Write code as `\begin{minted}{python} ... \end{minted}`.
 
-On Overleaf this works as is. On your own computer minted needs Python, and TeXstudio may need
-`-shell-escape` added to the PdfLaTeX command (**Options → Configure TeXstudio → Commands**).
+On Overleaf this works as is. On your own computer minted needs Python and a separate LaTeX
+installation (see Option C), because the compiler built into Oleafly doesn't support it. TeXstudio may
+need `-shell-escape` added to the PdfLaTeX command (**Options → Configure TeXstudio → Commands**).
 
 ## Found a problem or have an idea?
 
@@ -135,8 +153,8 @@ Please [open an issue](https://github.com/Arseni10Lk/wut-meil-report-template/is
 
 - **Bug report** if something doesn't compile or looks wrong. A short form asks which document you
   use, where you compile it, and what went wrong. Paste the error message or attach a screenshot:
-  in Overleaf it's under the **Logs and output files** icon next to **Recompile**; in TeXstudio
-  the log panel at the bottom opens automatically when compiling fails.
+  in Overleaf it's under the **Logs and output files** icon next to **Recompile**; in Oleafly it's
+  under **Logs**; in TeXstudio the log panel at the bottom opens automatically when compiling fails.
 - **Idea or question** for anything else.
 
 ## Files
