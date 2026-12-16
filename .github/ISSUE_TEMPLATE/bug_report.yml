@@ -10,9 +10,10 @@ body:
     attributes:
       label: Which document?
       options:
+        - thesis.tex
         - intermediate-project.tex
         - report.tex
-        - Both
+        - More than one
     validations:
       required: true
   - type: dropdown

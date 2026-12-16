@@ -1,13 +1,15 @@
-# WUT MEiL: Intermediate Project & Report Template
+# WUT MEiL: Thesis, Intermediate Project & Report Template
 
-LaTeX template for **intermediate projects** (praca przejściowa) and **course reports** at the
-Faculty of Power and Aeronautical Engineering (MEiL), Warsaw University of Technology.
+LaTeX template for **Bachelor's and Master's theses**, **intermediate projects** (praca
+przejściowa) and **course reports** at the Faculty of Power and Aeronautical Engineering (MEiL),
+Warsaw University of Technology. Documents can be written in English or Polish.
 
 It is a modified version of [WUT-Thesis](https://github.com/ArturB/WUT-Thesis) by Artur M. Brodzki
-and Piotr Woźniak, which covers Bachelor's and Master's theses only.
+and Piotr Woźniak.
 
-The template has two ready-to-use documents:
+The template has three ready-to-use documents:
 
+- `thesis.tex`: Bachelor's or Master's thesis
 - `intermediate-project.tex`: intermediate project, one author
 - `report.tex`: course report, by one student or a group
 
@@ -17,6 +19,7 @@ The template has two ready-to-use documents:
 
 Click one of these buttons. Overleaf creates a new project with the template.
 
+[![Open the thesis in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Thesis-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=thesis.tex)
 [![Open the intermediate project in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Intermediate_project-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=intermediate-project.tex)
 [![Open the course report in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Course_report-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=report.tex)
 
@@ -37,7 +40,8 @@ Click one of these buttons. Overleaf creates a new project with the template.
    You don't need a GitHub account.
 2. Unzip it (Windows: right-click it → **Extract All**). Keep the files together: the `src` and
    `img` folders must stay next to the `.tex` file.
-3. In TeXstudio, open `intermediate-project.tex` or `report.tex` with **File → Open**.
+3. In TeXstudio, open `thesis.tex`, `intermediate-project.tex` or `report.tex` with
+   **File → Open**.
 4. Press **F5** (Build & View). The PDF appears on the right. Press **F5** again whenever you want
    to update it.
 
@@ -75,6 +79,17 @@ Near the top of the `.tex` file, below the `Title page` comment, replace the exa
 | `\author{...}` | Name and student ID; separate group members with `\\` |
 | `\supervisor{...}` | Supervisor, under "Project supervisor:" / "Opiekun projektu:" |
 
+A thesis has no `\worktype` and `\title`. It uses these commands instead:
+
+| Command | Printed as |
+|---|---|
+| `\bachelorthesis` / `\masterthesis` | "Bachelor's diploma thesis" / "Master's diploma thesis", or the Polish equivalent |
+| `\engtitle{...}`, `\poltitle{...}` | Title in English and in Polish. Fill in both: one goes on the title page, the other above the second abstract |
+| `\author{...}` | Name only |
+| `\studentid{...}` | "student record book number ..." / "numer albumu ..." |
+| `\specialization{...}` | "and specialisation ..." / "w specjalności ..."; delete the line if you have none |
+| `\consultant{...}` | Consultant, optional |
+
 ## 3. Write
 
 - **Figures:** put the image file in the `img` folder and replace `example-plot.png` with its name,
@@ -84,6 +99,23 @@ Near the top of the `.tex` file, below the `Title page` comment, replace the exa
   text with `\cite{key}`, where `key` is the first word after `@article{` (or `@book{`, ...).
 - **Code:** see the listings in the examples. MATLAB uses `style=Matlab-editor`, other languages
   use `style=code, language=Python` (or `C`, `C++`, `Java`, ...).
+
+### Writing a thesis
+
+`thesis.tex` follows the
+[WUT editing guidelines for diploma theses](https://www.bip.pw.edu.pl/Wewnetrzne-akty-prawne/Dokumenty-Rektora-PW/Zarzadzenia-Rektora/2022/Zarzadzenie-nr-4-2022-Rektora-Politechniki-Warszawskiej-z-dnia-27-stycznia-2022-r)
+(Regulation no. 4/2022): title page, order of the parts, two-sided A4 and page numbers on the outer
+side. It differs in a few points that are only *recommended* there: the text is 12 pt serif instead
+of 11 pt sans serif, the outer margin is 25 mm instead of 20 mm, captions are centered, and
+references are listed in the order of citation. Ask your supervisor if in doubt.
+
+- **Abstracts:** write one in each language, one page at most, between `\begin{abstract}` and
+  `\end{abstract}`, and between `\begin{secondabstract}` and `\end{secondabstract}`.
+- **Chapters:** each `\section{...}` is a chapter and starts on a new page.
+- **Appendices:** start each one with `\appendix{Name of the appendix}`, at the end of the file.
+- **Declarations:** the authorship declaration and the license for the university are not part of
+  the file. You submit both online, in APD and USOSweb
+  ([Regulation no. 3/2022](https://www.bip.pw.edu.pl/Wewnetrzne-akty-prawne/Dokumenty-Rektora-PW/Zarzadzenia-Rektora/2022/Zarzadzenie-nr-3-2022-Rektora-Politechniki-Warszawskiej-z-dnia-27-stycznia-2022-r)).
 
 ## Optional: nicer code highlighting with minted
 
@@ -111,6 +143,7 @@ Please [open an issue](https://github.com/Arseni10Lk/wut-meil-report-template/is
 
 | File | Purpose |
 |---|---|
+| `thesis.tex` | Bachelor's or Master's thesis |
 | `intermediate-project.tex` | Intermediate project, single author |
 | `report.tex` | Course report, one student or a group |
 | `references.bib` | Bibliography (biblatex + biber, IEEE style) |
@@ -120,9 +153,16 @@ Please [open an issue](https://github.com/Arseni10Lk/wut-meil-report-template/is
 
 ## Changes from WUT-Thesis
 
-- Student groups are supported.
-- The title is flexible.
-- Commands have English names. Polish-language documents (`\langpol`) are still supported.
+- Intermediate projects, course reports and student groups are supported.
+- Commands and comments are in English. Polish-language documents (`\langpol`) are still supported.
+- The type of work on the title page is text instead of an image, so it can be changed, searched and
+  copied. Only the faculty header with the university emblem is still a graphic.
+- The declaration pages, which were embedded PDF forms, are gone, because both declarations are now
+  submitted online.
+- Pages are no longer stretched to the same height (`\raggedbottom`), which left large gaps between
+  paragraphs.
+- Appendices are lettered (Appendix A, Figure A.1), so their figures don't share numbers with the
+  chapters.
 
 ## License
 

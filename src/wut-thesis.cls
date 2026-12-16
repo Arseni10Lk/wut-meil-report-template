@@ -4,11 +4,11 @@
 %%  Warsaw University of Technology, 2019-2022    %%
 %%------------------------------------------------%%
 %%  Modified by Arseni Lysak, 2026, for MEiL      %%
-%%  intermediate projects and course reports:     %%
-%%  English title-page commands, text work type   %%
-%%  instead of title image, free-text field line, %%
-%%  no album/specialisation lines, no diploma     %%
-%%  authorship and license declarations.          %%
+%%  theses, intermediate projects and reports:    %%
+%%  English title-page commands, title pages set  %%
+%%  as text instead of images, ragged bottom, no  %%
+%%  declaration pages (they are submitted online  %%
+%%  in USOS).                                     %%
 %%  Based on https://github.com/ArturB/WUT-Thesis %%
 %%  Licensed under GPL-3.0, see LICENSE.          %%
 %%------------------------------------------------%%
@@ -19,6 +19,9 @@
     12pt,
     twoside
 ]{mwart}
+% mwart stretches the gaps between paragraphs so that every page ends
+% at the same height. Leave the free space at the bottom instead.
+\raggedbottom
 
 %----------------------------
 % Document class parameters
@@ -184,10 +187,13 @@
 \setlist[enumerate,3]{topsep=2pt,leftmargin=16pt}
 % Section header formatting
 \SetSectionFormatting{section}{0.5cm}{\FormatHangHeading{\Large}}{0.5cm}
+\newif\if@thesis % Set by \bachelorthesis and \masterthesis
 \let\oldsection\section
-\renewcommand{\section}{
-	\thispagestyle{plain}
-	\oldsection
+% In a thesis every numbered section (chapter) starts on a new page
+\renewcommand{\section}{%
+	\@ifstar
+		{\thispagestyle{plain}\oldsection*}%
+		{\if@thesis\clearpage\fi\thispagestyle{plain}\oldsection}%
 }
 
 %------------------
@@ -199,7 +205,7 @@
 	\fancyfoot[LE,RO]{\thepage}
 }
 \fancypagestyle{headings}{
-	\fancyhead{}
+	\fancyhf{}
 	\renewcommand{\headrulewidth}{1pt}
 	\fancyheadoffset{0cm}
 	\fancyhead[RO]{\nouppercase{\thesection.\hspace{8pt}\leftmark}}
@@ -217,6 +223,7 @@
 \newcommand{\langpol}{
     \newcommand{\@lang}{pl}
     \usepackage[polish]{babel}
+    \babelprovide[import]{english} % For the second abstract
     \usepackage{csquotes}
 
 	\newtheorem{theorem}{Twierdzenie}
@@ -235,6 +242,7 @@
 \newcommand{\langeng}{
     \newcommand{\@lang}{en}
     \usepackage[english]{babel}
+    \babelprovide[import]{polish} % For the second abstract
     \usepackage{csquotes}
 
 	\newtheorem{theorem}{Theorem}
@@ -249,6 +257,11 @@
 		\renewcommand{\listtablename}{List of Tables}
 		\renewcommand{\tablename}{Table}
 	}
+}
+
+% \@bylang{Polish text}{English text}
+\newcommand{\@bylang}[2]{%
+    \ifnum \pdf@strcmp{\@lang}{pl} = 0 #1\else #2\fi
 }
 
 %-----------------
@@ -280,11 +293,31 @@
 \newcommand{\supervisor}[1]{
     \def\@supervisor{#1}
 }
+% Thesis: title in both languages, used instead of \title
 \newcommand{\engtitle}[1]{
-    \newcommand{\@engtitle}{#1}
+    \def\@engtitle{#1}
 }
 \newcommand{\poltitle}[1]{
-    \newcommand{\@poltitle}{#1}
+    \def\@poltitle{#1}
+}
+% Thesis: type of thesis
+\newcommand{\bachelorthesis}{
+    \@thesistrue
+    \def\@thesistype{\@bylang{Praca dyplomowa \\ inżynierska}{Bachelor's \\ diploma thesis}}
+}
+\newcommand{\masterthesis}{
+    \@thesistrue
+    \def\@thesistype{\@bylang{Praca dyplomowa \\ magisterska}{Master's \\ diploma thesis}}
+}
+% Thesis: lines that are left out if not set
+\newcommand{\specialization}[1]{
+    \def\@specialization{#1}
+}
+\newcommand{\studentid}[1]{
+    \def\@studentid{#1}
+}
+\newcommand{\consultant}[1]{
+    \def\@consultant{#1}
 }
 
 %------------------
@@ -296,6 +329,55 @@
     \thispagestyle{empty}
     \pagenumbering{gobble}
 
+    \if@thesis
+        \@thesistitlepage
+    \else
+        \@projecttitlepage
+    \fi
+
+    \pagenumbering{arabic}
+    \setcounter{page}{1}
+}
+
+% Thesis title page: contents, order and font sizes follow annexes 1 and 4
+% to Regulation no. 4/2022 of the WUT Rector. TeX Gyre Heros is a Helvetica
+% clone. Bitter replaces Adagio Slab, which is not freely available.
+\newcommand{\@thesistitlepage}{
+    \@bylang
+        {\@ifundefined{@poltitle}{}{\let\@title\@poltitle}}
+        {\@ifundefined{@engtitle}{}{\let\@title\@engtitle}}
+    \begin{center}
+        \fontencoding{T1}\fontfamily{qhv}\fontsize{12}{16}\selectfont
+        \includegraphics[width=\textwidth]{src/\@lang/header/\@faculty.pdf} \par
+        \vspace{3em}
+        \@ifundefined{@institute}{}{\@bylang{Instytut}{Institute of} \@institute \par}
+        \vspace{3em}
+        {\fontfamily{Bttr-TLF}\fontsize{43}{50}\selectfont \@thesistype \par}
+        \vspace{2em}
+        \@bylang{na kierunku}{in the field of study} \@fieldofstudy \par
+        \@ifundefined{@specialization}{}{%
+            \@bylang{w specjalności}{and specialisation} \@specialization \par}
+        \vspace{4em}
+        {\fontsize{14}{18}\selectfont \@title \par}
+        \vspace{4em}
+        {\fontsize{21}{26}\selectfont \@author \par}
+        \vspace{0.5em}
+        \@ifundefined{@studentid}{}{%
+            \@bylang{numer albumu}{student record book number} \@studentid \par}
+        \vspace{3em}
+        \@bylang{promotor}{thesis supervisor} \par
+        \@supervisor \par
+        \@ifundefined{@consultant}{}{%
+            \vspace{1em}
+            \@bylang{konsultacje}{consultation} \par
+            \@consultant \par}
+        \vfill
+        \@bylang{WARSZAWA}{WARSAW} \@date
+    \end{center}
+}
+
+% Title page of intermediate projects and reports
+\newcommand{\@projecttitlepage}{
     \@ifundefined{@worktype}{
         \ifnum \pdf@strcmp{\@lang}{pl} = 0
             \def\@worktype{Praca przejściowa}
@@ -338,54 +420,33 @@
             WARSAW \@date
         \fi
     \end{center}
-
-    \pagenumbering{arabic}
-    \setcounter{page}{1}
 }
 
 %-------------------------
-% Abstract (in the document language)
+% Abstracts
 %-------------------------
-\renewcommand{\abstract}{
-    \thispagestyle{plain}
-    \begin{center}\textbf{\large\@title}\end{center}
-    \ifnum \pdf@strcmp{\@lang}{pl} = 0
-        \textbf{\\ Streszczenie.\xspace}
-    \fi
-    \ifnum \pdf@strcmp{\@lang}{en} = 0
-        \textbf{\\ Abstract.\xspace}
-    \fi
+% One page each, single line spacing, with the title and \keywords{...}
+\newcommand{\@abstractheading}[2]{%
+    \clearpage
+    \thispagestyle{plain}%
+    \singlespacing
+    \begin{center}\textbf{\large #1}\end{center}
+    \vspace{1em}
+    \noindent\textbf{#2.}\ \ignorespaces
 }
-\newcommand{\keywords}{
-    \ifnum \pdf@strcmp{\@lang}{pl} = 0
-        \vspace{0.5cm}\par\noindent \textbf{Słowa kluczowe:\xspace}
-    \fi
-    \ifnum \pdf@strcmp{\@lang}{en} = 0
-        \vspace{0.5cm}\par\noindent \textbf{Keywords:\xspace}
-    \fi
-}
-
-%----------------------------
-% Second abstract (in the other language)
-%----------------------------
-\newcommand{\secondabstract}{
-    \thispagestyle{plain}
-    \ifnum \pdf@strcmp{\@lang}{pl} = 0
-        \begin{center}\textbf{\large\@engtitle}\end{center}
-        \textbf{\\ Abstract.\xspace}
-    \fi
-    \ifnum \pdf@strcmp{\@lang}{en} = 0
-        \begin{center}\textbf{\large\@poltitle}\end{center}
-        \textbf{\\ Streszczenie.\xspace}
-    \fi
-}
-\newcommand{\secondkeywords}{
-    \ifnum \pdf@strcmp{\@lang}{pl} = 0
-        \vspace{0.5cm}\par\noindent \textbf{Keywords:\xspace}
-    \fi
-    \ifnum \pdf@strcmp{\@lang}{en} = 0
-        \vspace{0.5cm}\par\noindent \textbf{Słowa kluczowe:\xspace}
-    \fi
+% In the document language
+\renewenvironment{abstract}{%
+    \@abstractheading{\@title}{\@bylang{Streszczenie}{Abstract}}%
+}{\clearpage}
+% In the other language: English in Polish documents and vice versa
+\newenvironment{secondabstract}{%
+    \@bylang{\otherlanguage{english}}{\otherlanguage{polish}}%
+    \def\@keywordsname{\@bylang{Keywords}{Słowa kluczowe}}%
+    \@abstractheading{\@bylang{\@engtitle}{\@poltitle}}{\@bylang{Abstract}{Streszczenie}}%
+}{\clearpage\endotherlanguage}
+\newcommand{\@keywordsname}{\@bylang{Słowa kluczowe}{Keywords}}
+\newcommand{\keywords}[1]{%
+    \par\vspace{0.5cm}\noindent\textbf{\@keywordsname:} #1\par
 }
 
 %--------------------------
@@ -396,11 +457,17 @@
 \renewcommand{\cftsecpagefont}{\normalfont}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftsecdotsep}}
 \renewcommand{\cftsecdotsep}{\cftdotsep}
+% Room for two-digit chapter numbers
+\AtBeginDocument{\if@thesis
+    \addtolength{\cftsecnumwidth}{0.5em}
+    \addtolength{\cftsubsecnumwidth}{0.5em}
+    \addtolength{\cftsubsubsecnumwidth}{0.5em}
+\fi}
 
 %------------------------
 % List of Figures setup
 %------------------------
-\renewcommand*\l@figure{\@dottedtocline{1}{0.5em}{2.25em}}
+\renewcommand*\l@figure{\@dottedtocline{1}{0.5em}{2.75em}}
 \newcommand{\listoffigurestoc}{
     \listoffigures
     \addcontentsline{toc}{section}{\listfigurename}
@@ -409,7 +476,7 @@
 %-----------------------
 % List of Tables setup
 %-----------------------
-\renewcommand*\l@table{\@dottedtocline{1}{0.5em}{2.25em}}
+\renewcommand*\l@table{\@dottedtocline{1}{0.5em}{2.75em}}
 \newcommand{\listoftablestoc}{
     \listoftables
     \addcontentsline{toc}{section}{\listtablename}
@@ -450,9 +517,10 @@
 
 \let\standardappendix\appendix
 \renewcommand\appendix[1]{%
+    \if@thesis\clearpage\fi
     \refstepcounter{section}
-    \tocless{\section*}{\@appendixtitle~\arabic{section}.\hspace*{0.5em} #1}
-    \addcontentsline{app}{subsection}{\hspace*{-1.1em}\arabic{section}.\hspace*{0.5em} #1}
+    \tocless{\section*}{\@appendixtitle~\thesection.\hspace*{0.5em} #1}
+    \addcontentsline{app}{subsection}{\hspace*{-1.1em}\thesection.\hspace*{0.5em} #1}
 }
 
 \newcommand\listofappendicestoc{
@@ -464,5 +532,4 @@
     \fi
 
     \standardappendix
-    \renewcommand{\thesection}{\arabic{section}}
 }

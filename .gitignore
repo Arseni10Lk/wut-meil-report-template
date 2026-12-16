@@ -1,4 +1,5 @@
 # LaTeX build files
+*.app
 *.aux
 *.bbl
 *.bcf
