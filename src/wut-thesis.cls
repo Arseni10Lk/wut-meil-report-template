@@ -3,8 +3,8 @@
 %%  Copyleft by Artur M. Brodzki & Piotr Woźniak  %%
 %%  Warsaw University of Technology, 2019-2022    %%
 %%------------------------------------------------%%
-%%  Modified by Arseni Lysak, 2026, for MEiL      %%
-%%  theses, intermediate projects and reports:    %%
+%%  Modified by Arseni Lysak, 2026, for theses,   %%
+%%  projects and reports at all WUT faculties:    %%
 %%  English title-page commands, title pages set  %%
 %%  as text instead of images, ragged bottom, no  %%
 %%  declaration pages (they are submitted online  %%
@@ -127,7 +127,8 @@
 % The text font comes from the fourier package above
 \RequirePackage[scaled=0.85]{beramono} % Monospace font for code
 \newcommand{\@titlesans}{\fontencoding{T1}\fontfamily{qhv}\selectfont}
-\newcommand{\@titleslab}{\fontencoding{T1}\fontfamily{Bttr-TLF}\selectfont}
+\newcommand{\@titleslab}{\fontencoding{T1}\fontfamily{RobotoSlab-TLF}\fontseries{m}\selectfont}
+\newcommand{\@titleslablight}{\fontencoding{T1}\fontfamily{RobotoSlab-TLF}\fontseries{l}\selectfont}
 % XeTeX, used by Oleafly and Tectonic, drops Polish letters with these fonts.
 % Load OpenType versions of the same designs instead.
 \RequirePackage{iftex}
@@ -148,9 +149,11 @@
         BoldItalicFont = *-BoldOblique
     ]
     \newfontfamily{\@herosfont}{texgyreheros-regular.otf}[Ligatures=TeX]
-    \newfontfamily{\@bitterfont}{Bitter-Regular.ttf}[Ligatures=TeX]
+    \newfontfamily{\@slabfont}{RobotoSlab-Regular.otf}[Ligatures=TeX]
+    \newfontfamily{\@slablightfont}{RobotoSlab-Light.otf}[Ligatures=TeX]
     \renewcommand{\@titlesans}{\@herosfont}
-    \renewcommand{\@titleslab}{\@bitterfont}
+    \renewcommand{\@titleslab}{\@slabfont}
+    \renewcommand{\@titleslablight}{\@slablightfont}
 \fi
 
 %-----------------------
@@ -296,11 +299,117 @@
 %-----------------
 % Faculty
 %-----------------
-\newcommand{\facultyeiti}{
-    \newcommand{\@faculty}{eiti}
+% \faculty{symbol}, with the symbol used in the WUT Organisational Regulations.
+% Upper and lower case don't matter. Write WIS for WIŚ.
+\newcommand{\faculty}[1]{%
+    \lowercase{\def\@faculty{#1}}%
+    \@ifundefined{@faculty@pl@\@faculty}{%
+        \ClassError{wut-thesis}{Unknown faculty '#1'. Use one of:\MessageBreak
+            WA, WAiNS, WBMiP, WCh, WE, WEiTI, WF, WGiK,\MessageBreak
+            WIChiP, WIL, WIM, WIS, WMchtr, WMEiL, WMiNI,\MessageBreak
+            WMT, WSiMR, WT, WZ, KNEiS}{}%
+    }{}%
 }
-\newcommand{\facultymeil}{
-    \newcommand{\@faculty}{meil}
+
+% {symbol}{Polish name, two lines}{English name, two lines}
+\newcommand{\@declarefaculty}[5]{%
+    \@namedef{@faculty@pl@#1}{{#2}{#3}}%
+    \@namedef{@faculty@en@#1}{{#4}{#5}}%
+}
+\@declarefaculty{wa}{WYDZIAŁ}{ARCHITEKTURY}
+    {FACULTY OF}{ARCHITECTURE}
+\@declarefaculty{wains}{WYDZIAŁ ADMINISTRACJI}{I NAUK SPOŁECZNYCH}
+    {FACULTY OF}{ADMINISTRATION AND SOCIAL SCIENCES}
+\@declarefaculty{wbmip}{WYDZIAŁ BUDOWNICTWA,}{MECHANIKI I PETROCHEMII}
+    {FACULTY OF CIVIL ENGINEERING,}{MECHANICS AND PETROCHEMISTRY}
+\@declarefaculty{wch}{WYDZIAŁ}{CHEMICZNY}
+    {FACULTY OF}{CHEMISTRY}
+\@declarefaculty{we}{WYDZIAŁ}{ELEKTRYCZNY}
+    {FACULTY OF}{ELECTRICAL ENGINEERING}
+\@declarefaculty{weiti}{WYDZIAŁ ELEKTRONIKI}{I TECHNIK INFORMACYJNYCH}
+    {FACULTY OF}{ELECTRONICS AND INFORMATION TECHNOLOGY}
+\@declarefaculty{wf}{WYDZIAŁ}{FIZYKI}
+    {FACULTY OF}{PHYSICS}
+\@declarefaculty{wgik}{WYDZIAŁ}{GEODEZJI I KARTOGRAFII}
+    {FACULTY OF}{GEODESY AND CARTOGRAPHY}
+\@declarefaculty{wichip}{WYDZIAŁ INŻYNIERII}{CHEMICZNEJ I PROCESOWEJ}
+    {FACULTY OF}{CHEMICAL AND PROCESS ENGINEERING}
+\@declarefaculty{wil}{WYDZIAŁ}{INŻYNIERII LĄDOWEJ}
+    {FACULTY OF}{CIVIL ENGINEERING}
+\@declarefaculty{wim}{WYDZIAŁ}{INŻYNIERII MATERIAŁOWEJ}
+    {FACULTY OF}{MATERIALS SCIENCE AND ENGINEERING}
+\@declarefaculty{wis}{WYDZIAŁ}{INŻYNIERII ŚRODOWISKA}
+    {FACULTY OF}{ENVIRONMENTAL ENGINEERING}
+\@declarefaculty{wmchtr}{WYDZIAŁ}{MECHATRONIKI}
+    {FACULTY OF}{MECHATRONICS}
+\@declarefaculty{wmeil}{WYDZIAŁ MECHANICZNY}{ENERGETYKI I LOTNICTWA}
+    {FACULTY OF}{POWER AND AERONAUTICAL ENGINEERING}
+\@declarefaculty{wmini}{WYDZIAŁ MATEMATYKI}{I NAUK INFORMACYJNYCH}
+    {FACULTY OF}{MATHEMATICS AND INFORMATION SCIENCE}
+\@declarefaculty{wmt}{WYDZIAŁ MECHANICZNY}{TECHNOLOGICZNY}
+    {FACULTY OF}{MECHANICAL AND INDUSTRIAL ENGINEERING}
+\@declarefaculty{wsimr}{WYDZIAŁ SAMOCHODÓW}{I MASZYN ROBOCZYCH}
+    {FACULTY OF AUTOMOTIVE AND}{CONSTRUCTION MACHINERY ENGINEERING}
+\@declarefaculty{wt}{WYDZIAŁ}{TRANSPORTU}
+    {FACULTY OF}{TRANSPORT}
+\@declarefaculty{wz}{WYDZIAŁ}{ZARZĄDZANIA}
+    {FACULTY OF}{MANAGEMENT}
+\@declarefaculty{kneis}{KOLEGIUM NAUK}{EKONOMICZNYCH I SPOŁECZNYCH}
+    {COLLEGE OF}{ECONOMICS AND SOCIAL SCIENCES}
+
+% Header of the title page. If src/pl/header or src/en/header has an official
+% graphic named after the faculty symbol (e.g. wmeil.pdf), it is used.
+% Otherwise the name is set as text next to the university name and emblem,
+% which are cut out of the wmeil.pdf header.
+\newcommand{\@facultyheader}{%
+    \IfFileExists{src/\@lang/header/\@faculty.pdf}%
+        {\includegraphics[width=\textwidth]{src/\@lang/header/\@faculty.pdf}}%
+        {\resizebox{\textwidth}{!}{\@textheader}}%
+}
+\newcommand{\@textheader}{%
+    \setlength{\unitlength}{1bp}%
+    \expandafter\expandafter\expandafter\@setfacultylines
+        \csname @faculty@\@lang @\@faculty\endcsname
+    % Dimensions of wmeil.pdf in bp: where the emblem starts, and the center
+    % of the university name
+    \@bylang{\def\@emblemx{345}\def\@namex{198.6}}{\def\@emblemx{398}\def\@namex{207}}%
+    \begin{picture}(481.92,76.56)
+        \put(0,46){\includegraphics[trim=0 46bp \dimexpr481.92bp-\@emblemx bp\relax{} 0, clip]
+            {src/\@lang/header/wmeil.pdf}}
+        \put(\@emblemx,0){\includegraphics[trim=\@emblemx bp 0 0 0, clip]
+            {src/\@lang/header/wmeil.pdf}}
+        \put(\@namex,24.56){\hbox to 0pt{\hss\usebox\@facultylinea\hss}}
+        \put(\@namex,7.81){\hbox to 0pt{\hss\usebox\@facultylineb\hss}}
+    \end{picture}%
+}
+% Set both lines with the widest letter spacing that still fits under the
+% university name
+\newsavebox{\@facultylinea}
+\newsavebox{\@facultylineb}
+\newcount\@spacing
+\newcommand{\@setfacultylines}[2]{%
+    \@spacing=\@bylang{300}{160}\relax
+    \@whilenum\@spacing>0\do{%
+        \sbox\@facultylinea{\@spaced{#1}}%
+        \sbox\@facultylineb{\@spaced{#2}}%
+        \@tempdima=\ifdim\wd\@facultylinea>\wd\@facultylineb
+            \wd\@facultylinea\else\wd\@facultylineb\fi
+        \ifdim\@tempdima>\@bylang{282}{376}bp
+            \advance\@spacing by -10
+        \else
+            \@spacing=0
+        \fi
+    }%
+}
+\newcommand{\@widespaces}{\spaceskip=\dimexpr0.3em+0.0015em*\@spacing\relax}
+\newcommand{\@spaced}[1]{%
+    \@titleslab\fontsize{12bp}{12bp}\selectfont
+    \ifXeTeX
+        \addfontfeature{LetterSpace=\the\numexpr\@spacing/10\relax}%
+        \@widespaces#1%
+    \else
+        \textls[\@spacing]{\@widespaces#1}%
+    \fi
 }
 
 %--------------------------
@@ -313,7 +422,11 @@
 }
 % Printed as "Institute of ..."
 \newcommand{\institute}[1]{
-    \def\@institute{#1}
+    \def\@unit{\@bylang{Instytut}{Institute of} #1}
+}
+% Printed as it is, for other units: \department{Chair of ...}
+\newcommand{\department}[1]{
+    \def\@unit{#1}
 }
 % Free-text line under the type of work: field of study, laboratory or course
 \newcommand{\fieldofstudy}[1]{
@@ -370,18 +483,18 @@
 
 % Thesis title page: contents, order and font sizes follow annexes 1 and 4
 % to Regulation no. 4/2022 of the WUT Rector. TeX Gyre Heros is a Helvetica
-% clone. Bitter replaces Adagio Slab, which is not freely available.
+% clone. Roboto Slab replaces Adagio Slab, which is not freely available.
 \newcommand{\@thesistitlepage}{
     \@bylang
         {\@ifundefined{@poltitle}{}{\let\@title\@poltitle}}
         {\@ifundefined{@engtitle}{}{\let\@title\@engtitle}}
     \begin{center}
         \@titlesans\fontsize{12}{16}\selectfont
-        \includegraphics[width=\textwidth]{src/\@lang/header/\@faculty.pdf} \par
+        \@facultyheader \par
         \vspace{3em}
-        \@ifundefined{@institute}{}{\@bylang{Instytut}{Institute of} \@institute \par}
+        \@ifundefined{@unit}{}{\@unit \par}
         \vspace{3em}
-        {\@titleslab\fontsize{43}{50}\selectfont \@thesistype \par}
+        {\@titleslablight\fontsize{43}{50}\selectfont \@thesistype \par}
         \vspace{2em}
         \@bylang{na kierunku}{in the field of study} \@fieldofstudy \par
         \@ifundefined{@specialization}{}{%
@@ -416,14 +529,9 @@
     }{}
 
     \begin{center}
-        \includegraphics[width=\textwidth]{src/\@lang/header/\@faculty.pdf} \\
+        \@facultyheader \\
         \vspace{3em}
-        \ifnum \pdf@strcmp{\@lang}{pl} = 0
-            Instytut \@institute \\
-        \fi
-        \ifnum \pdf@strcmp{\@lang}{en} = 0
-            Institute of \@institute \\
-        \fi
+        \@ifundefined{@unit}{}{\@unit \\}
         \vspace{4em}
         {\Huge \textbf{\@worktype}} \\
         \vspace{2em}

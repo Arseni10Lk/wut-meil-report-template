@@ -1,8 +1,8 @@
-# WUT MEiL: Thesis, Intermediate Project & Report Template
+# WUT: Thesis, Intermediate Project & Report Template
 
 LaTeX template for **Bachelor's and Master's theses**, **intermediate projects** (praca
-przejściowa) and **course reports** at the Faculty of Power and Aeronautical Engineering (MEiL),
-Warsaw University of Technology. Documents can be written in English or Polish.
+przejściowa) and **course reports** at the Warsaw University of Technology. It works for
+[all faculties](#faculties), in English and Polish.
 
 It is a modified version of [WUT-Thesis](https://github.com/ArturB/WUT-Thesis) by Artur M. Brodzki
 and Piotr Woźniak.
@@ -19,9 +19,9 @@ The template has three ready-to-use documents:
 
 Click one of these buttons. Overleaf creates a new project with the template.
 
-[![Open the thesis in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Thesis-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=thesis.tex)
-[![Open the intermediate project in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Intermediate_project-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=intermediate-project.tex)
-[![Open the course report in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Course_report-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-meil-report-template%2Freleases%2Flatest%2Fdownload%2Fwut-meil-report-template.zip&engine=pdflatex&main_document=report.tex)
+[![Open the thesis in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Thesis-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-template%2Freleases%2Flatest%2Fdownload%2Fwut-template.zip&engine=pdflatex&main_document=thesis.tex)
+[![Open the intermediate project in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Intermediate_project-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-template%2Freleases%2Flatest%2Fdownload%2Fwut-template.zip&engine=pdflatex&main_document=intermediate-project.tex)
+[![Open the course report in Overleaf](https://img.shields.io/badge/Open_in_Overleaf-Course_report-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2FArseni10Lk%2Fwut-template%2Freleases%2Flatest%2Fdownload%2Fwut-template.zip&engine=pdflatex&main_document=report.tex)
 
 ### Option B: Oleafly on your computer (recommended)
 
@@ -29,7 +29,7 @@ Click one of these buttons. Overleaf creates a new project with the template.
 LaTeX compiler, so you don't have to install LaTeX separately, and your files stay on your computer.
 
 1. [Download Oleafly](https://oleafly.com/#download) and install it.
-2. **[Download the latest version of the template (ZIP)](https://github.com/Arseni10Lk/wut-meil-report-template/releases/latest/download/wut-meil-report-template.zip)**.
+2. **[Download the latest version of the template (ZIP)](https://github.com/Arseni10Lk/wut-template/releases/latest/download/wut-template.zip)**.
    You don't need a GitHub account, and you don't need to unzip the file.
 3. In Oleafly, choose **Import → Existing project (.zip)** and select the ZIP.
 4. Right-click the document you want to write (`thesis.tex`, `intermediate-project.tex` or
@@ -53,7 +53,7 @@ Choose this if you already use TeXstudio or need your own LaTeX installation.
 
 **Start a new document:**
 
-1. **[Download the latest version (ZIP)](https://github.com/Arseni10Lk/wut-meil-report-template/releases/latest/download/wut-meil-report-template.zip)**.
+1. **[Download the latest version (ZIP)](https://github.com/Arseni10Lk/wut-template/releases/latest/download/wut-template.zip)**.
    You don't need a GitHub account.
 2. Unzip it (Windows: right-click it → **Extract All**). Keep the files together: the `src` and
    `img` folders must stay next to the `.tex` file.
@@ -79,7 +79,7 @@ latexmk -pdf intermediate-project.tex
 ```
 
 Older versions and a list of changes are on the
-[Releases page](https://github.com/Arseni10Lk/wut-meil-report-template/releases).
+[Releases page](https://github.com/Arseni10Lk/wut-template/releases).
 
 ## 2. Fill in the title page
 
@@ -87,9 +87,10 @@ Near the top of the `.tex` file, below the `Title page` comment, replace the exa
 
 | Command | Printed as |
 |---|---|
-| `\facultymeil` / `\facultyeiti` | Faculty header |
+| `\faculty{...}` | Header with the university emblem and the name of your [faculty](#faculties) |
 | `\langeng` / `\langpol` | Language of the document and title page |
-| `\institute{...}` | "Institute of ..." |
+| `\institute{...}` | "Institute of ..." / "Instytut ..." |
+| `\department{...}` | Use it instead of `\institute` for other units. Printed as it is, e.g. `\department{Chair of ...}` |
 | `\worktype{...}` | Type of work, large and bold. Defaults to "Intermediate Project" / "Praca przejściowa" |
 | `\fieldofstudy{...}` | Free-text line under the type of work: field of study, laboratory or course name |
 | `\title{...}` | Title |
@@ -106,6 +107,38 @@ A thesis has no `\worktype` and `\title`. It uses these commands instead:
 | `\studentid{...}` | "student record book number ..." / "numer albumu ..." |
 | `\specialization{...}` | "and specialisation ..." / "w specjalności ..."; delete the line if you have none |
 | `\consultant{...}` | Consultant, optional |
+
+### Faculties
+
+Write the symbol of your faculty in `\faculty{...}`. Upper and lower case don't matter.
+
+| Symbol | Faculty | Wydział |
+|---|---|---|
+| `WA` | Architecture | Architektury |
+| `WAiNS` | Administration and Social Sciences | Administracji i Nauk Społecznych |
+| `WBMiP` | Civil Engineering, Mechanics and Petrochemistry (Płock) | Budownictwa, Mechaniki i Petrochemii (Płock) |
+| `WCh` | Chemistry | Chemiczny |
+| `WE` | Electrical Engineering | Elektryczny |
+| `WEiTI` | Electronics and Information Technology | Elektroniki i Technik Informacyjnych |
+| `WF` | Physics | Fizyki |
+| `WGiK` | Geodesy and Cartography | Geodezji i Kartografii |
+| `WIChiP` | Chemical and Process Engineering | Inżynierii Chemicznej i Procesowej |
+| `WIL` | Civil Engineering | Inżynierii Lądowej |
+| `WIM` | Materials Science and Engineering | Inżynierii Materiałowej |
+| `WIS` | Environmental Engineering | Inżynierii Środowiska |
+| `WMchtr` | Mechatronics | Mechatroniki |
+| `WMEiL` | Power and Aeronautical Engineering | Mechaniczny Energetyki i Lotnictwa |
+| `WMiNI` | Mathematics and Information Science | Matematyki i Nauk Informacyjnych |
+| `WMT` | Mechanical and Industrial Engineering | Mechaniczny Technologiczny |
+| `WSiMR` | Automotive and Construction Machinery Engineering | Samochodów i Maszyn Roboczych |
+| `WT` | Transport | Transportu |
+| `WZ` | Management | Zarządzania |
+| `KNEiS` | College of Economics and Social Sciences (Płock) | Kolegium Nauk Ekonomicznych i Społecznych (Płock) |
+
+`WMEiL` and `WEiTI` use the original header graphics. For the other faculties the name is set in a
+similar font. If you have the official header of your faculty as a PDF, save it as
+`src/en/header/` or `src/pl/header/` + the symbol in lower case, e.g. `src/pl/header/wil.pdf`, and
+it is used instead.
 
 ## 3. Write
 
@@ -124,7 +157,8 @@ A thesis has no `\worktype` and `\title`. It uses these commands instead:
 (Regulation no. 4/2022): title page, order of the parts, two-sided A4 and page numbers on the outer
 side. It differs in a few points that are only *recommended* there: the text is 12 pt serif instead
 of 11 pt sans serif, the outer margin is 25 mm instead of 20 mm, captions are centered, and
-references are listed in the order of citation. Ask your supervisor if in doubt.
+references are listed in the order of citation. Your faculty may have additional requirements, so
+check its website and ask your supervisor if in doubt.
 
 - **Abstracts:** write one in each language, one page at most, between `\begin{abstract}` and
   `\end{abstract}`, and between `\begin{secondabstract}` and `\end{secondabstract}`.
@@ -148,7 +182,7 @@ need `-shell-escape` added to the PdfLaTeX command (**Options → Configure TeXs
 
 ## Found a problem or have an idea?
 
-Please [open an issue](https://github.com/Arseni10Lk/wut-meil-report-template/issues/new/choose)
+Please [open an issue](https://github.com/Arseni10Lk/wut-template/issues/new/choose)
 (you need a free GitHub account) and choose:
 
 - **Bug report** if something doesn't compile or looks wrong. A short form asks which document you
@@ -167,14 +201,16 @@ Please [open an issue](https://github.com/Arseni10Lk/wut-meil-report-template/is
 | `references.bib` | Bibliography (biblatex + biber, IEEE style) |
 | `img/` | Your figures (contains an example plot) |
 | `src/wut-thesis.cls` | Document class, like a general template |
-| `src/{en,pl}/header/` | Faculty header used on the title page |
+| `src/{en,pl}/header/` | Header graphics used on the title page |
 
 ## Changes from WUT-Thesis
 
+- All faculties are supported, not only MEiL and EiTI.
 - Intermediate projects, course reports and student groups are supported.
 - Commands and comments are in English. Polish-language documents (`\langpol`) are still supported.
 - The type of work on the title page is text instead of an image, so it can be changed, searched and
-  copied. Only the faculty header with the university emblem is still a graphic.
+  copied. Only the university name and emblem are still a graphic (for MEiL and EiTI also the name of
+  the faculty).
 - The declaration pages, which were embedded PDF forms, are gone, because both declarations are now
   submitted online.
 - Pages are no longer stretched to the same height (`\raggedbottom`), which left large gaps between
